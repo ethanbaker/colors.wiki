@@ -1,0 +1,1872 @@
+
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+		<title>colors: Go Coverage Report</title>
+		<style>
+			body {
+				background: black;
+				color: rgb(80, 80, 80);
+			}
+			body, pre, #legend span {
+				font-family: Menlo, monospace;
+				font-weight: bold;
+			}
+			#topbar {
+				background: black;
+				position: fixed;
+				top: 0; left: 0; right: 0;
+				height: 42px;
+				border-bottom: 1px solid rgb(80, 80, 80);
+			}
+			#content {
+				margin-top: 50px;
+			}
+			#nav, #legend {
+				float: left;
+				margin-left: 10px;
+			}
+			#legend {
+				margin-top: 12px;
+			}
+			#nav {
+				margin-top: 10px;
+			}
+			#legend span {
+				margin: 0 5px;
+			}
+			.cov0 { color: rgb(192, 0, 0) }
+.cov1 { color: rgb(128, 128, 128) }
+.cov2 { color: rgb(116, 140, 131) }
+.cov3 { color: rgb(104, 152, 134) }
+.cov4 { color: rgb(92, 164, 137) }
+.cov5 { color: rgb(80, 176, 140) }
+.cov6 { color: rgb(68, 188, 143) }
+.cov7 { color: rgb(56, 200, 146) }
+.cov8 { color: rgb(44, 212, 149) }
+.cov9 { color: rgb(32, 224, 152) }
+.cov10 { color: rgb(20, 236, 155) }
+
+		</style>
+	</head>
+	<body>
+		<div id="topbar">
+			<div id="nav">
+				<select id="files">
+				
+				<option value="file0">github.com/ethanbaker/colors/color.go (100.0%)</option>
+				
+				<option value="file1">github.com/ethanbaker/colors/css/css.go (95.0%)</option>
+				
+				<option value="file2">github.com/ethanbaker/colors/sol/sol.go (97.0%)</option>
+				
+				<option value="file3">github.com/ethanbaker/colors/types.go (100.0%)</option>
+				
+				</select>
+			</div>
+			<div id="legend">
+				<span>not tracked</span>
+			
+				<span class="cov0">not covered</span>
+				<span class="cov8">covered</span>
+			
+			</div>
+		</div>
+		<div id="content">
+		
+		<pre class="file" id="file0" style="display: none">package color
+
+import (
+        "strconv"
+        "strings"
+
+        "github.com/ethanbaker/colors/css"
+        "github.com/ethanbaker/colors/sol"
+)
+
+const (
+        ClearScreen = "\033[2J\033[H"
+        ClearLine   = "\033[2K\033[G"
+        CursorOff   = "\033[?25l"
+        CursorOn    = "\033[?25h"
+        StrikeOut   = "\033[9m"
+)
+
+var colorReplacerAnsiSol *strings.Replacer
+var colorReplacerAnsiCss *strings.Replacer
+
+func init() <span class="cov8" title="1">{
+        colorReplacerAnsiSol = strings.NewReplacer(
+                sol.AnsiMap["base03"], "",
+                sol.AnsiMap["base02"], "",
+                sol.AnsiMap["base01"], "",
+                sol.AnsiMap["base00"], "",
+                sol.AnsiMap["base0"], "",
+                sol.AnsiMap["base1"], "",
+                sol.AnsiMap["base2"], "",
+                sol.AnsiMap["base3"], "",
+                sol.AnsiMap["yellow"], "",
+                sol.AnsiMap["orange"], "",
+                sol.AnsiMap["red"], "",
+                sol.AnsiMap["magenta"], "",
+                sol.AnsiMap["violet"], "",
+                sol.AnsiMap["blue"], "",
+                sol.AnsiMap["cyan"], "",
+                sol.AnsiMap["green"], "",
+                sol.AnsiMap["reset"], "",
+        )
+
+        colorReplacerAnsiCss = strings.NewReplacer(
+                css.AnsiMap["aliceblue"], "",
+                css.AnsiMap["antiquewhite"], "",
+                css.AnsiMap["aqua"], "",
+                css.AnsiMap["aquamarine"], "",
+                css.AnsiMap["azure"], "",
+                css.AnsiMap["beige"], "",
+                css.AnsiMap["bisque"], "",
+                css.AnsiMap["black"], "",
+                css.AnsiMap["blanchedalmond"], "",
+                css.AnsiMap["blue"], "",
+                css.AnsiMap["blueviolet"], "",
+                css.AnsiMap["brown"], "",
+                css.AnsiMap["burlywood"], "",
+                css.AnsiMap["cadetblue"], "",
+                css.AnsiMap["chartreuse"], "",
+                css.AnsiMap["chocolate"], "",
+                css.AnsiMap["coral"], "",
+                css.AnsiMap["cornflowerblue"], "",
+                css.AnsiMap["cornsilk"], "",
+                css.AnsiMap["crimson"], "",
+                css.AnsiMap["cyan"], "",
+                css.AnsiMap["darkblue"], "",
+                css.AnsiMap["darkcyan"], "",
+                css.AnsiMap["darkgoldenrod"], "",
+                css.AnsiMap["darkgray"], "",
+                css.AnsiMap["darkgreen"], "",
+                css.AnsiMap["darkkhaki"], "",
+                css.AnsiMap["darkmagenta"], "",
+                css.AnsiMap["darkolivegreen"], "",
+                css.AnsiMap["darkorange"], "",
+                css.AnsiMap["darkorchid"], "",
+                css.AnsiMap["darkred"], "",
+                css.AnsiMap["darksalmon"], "",
+                css.AnsiMap["darkseagreen"], "",
+                css.AnsiMap["darkslateblue"], "",
+                css.AnsiMap["darkslategray"], "",
+                css.AnsiMap["darkturquoise"], "",
+                css.AnsiMap["darkviolet"], "",
+                css.AnsiMap["deeppink"], "",
+                css.AnsiMap["deepskyblue"], "",
+                css.AnsiMap["dimgray"], "",
+                css.AnsiMap["dodgerblue"], "",
+                css.AnsiMap["firebrick"], "",
+                css.AnsiMap["floralwhite"], "",
+                css.AnsiMap["forestgreen"], "",
+                css.AnsiMap["fuchsia"], "",
+                css.AnsiMap["gainsboro"], "",
+                css.AnsiMap["ghostwhite"], "",
+                css.AnsiMap["gold"], "",
+                css.AnsiMap["goldenrod"], "",
+                css.AnsiMap["gray"], "",
+                css.AnsiMap["green"], "",
+                css.AnsiMap["greenyellow"], "",
+                css.AnsiMap["honeydew"], "",
+                css.AnsiMap["hotpink"], "",
+                css.AnsiMap["indianred"], "",
+                css.AnsiMap["indigo"], "",
+                css.AnsiMap["ivory"], "",
+                css.AnsiMap["khaki"], "",
+                css.AnsiMap["lavender"], "",
+                css.AnsiMap["lavenderblush"], "",
+                css.AnsiMap["lawngreen"], "",
+                css.AnsiMap["lemonchiffon"], "",
+                css.AnsiMap["lightblue"], "",
+                css.AnsiMap["lightcoral"], "",
+                css.AnsiMap["lightcyan"], "",
+                css.AnsiMap["lightgoldenrodyellow"], "",
+                css.AnsiMap["lightgreen"], "",
+                css.AnsiMap["lightgray"], "",
+                css.AnsiMap["lightpink"], "",
+                css.AnsiMap["lightsalmon"], "",
+                css.AnsiMap["lightseagreen"], "",
+                css.AnsiMap["lightskyblue"], "",
+                css.AnsiMap["lightslategray"], "",
+                css.AnsiMap["lightsteelblue"], "",
+                css.AnsiMap["lightyellow"], "",
+                css.AnsiMap["lime"], "",
+                css.AnsiMap["limegreen"], "",
+                css.AnsiMap["linen"], "",
+                css.AnsiMap["magenta"], "",
+                css.AnsiMap["maroon"], "",
+                css.AnsiMap["mediumaquamarine"], "",
+                css.AnsiMap["mediumblue"], "",
+                css.AnsiMap["mediumorchid"], "",
+                css.AnsiMap["mediumpurple"], "",
+                css.AnsiMap["mediumseagreen"], "",
+                css.AnsiMap["mediumslateblue"], "",
+                css.AnsiMap["mediumspringgreen"], "",
+                css.AnsiMap["mediumturquoise"], "",
+                css.AnsiMap["mediumvioletred"], "",
+                css.AnsiMap["midnightblue"], "",
+                css.AnsiMap["mintcream"], "",
+                css.AnsiMap["mistyrose"], "",
+                css.AnsiMap["moccasin"], "",
+                css.AnsiMap["navajowhite"], "",
+                css.AnsiMap["navy"], "",
+                css.AnsiMap["navyblue"], "",
+                css.AnsiMap["oldlace"], "",
+                css.AnsiMap["olive"], "",
+                css.AnsiMap["olivedrab"], "",
+                css.AnsiMap["orange"], "",
+                css.AnsiMap["orangered"], "",
+                css.AnsiMap["orchid"], "",
+                css.AnsiMap["palegoldenrod"], "",
+                css.AnsiMap["palegreen"], "",
+                css.AnsiMap["paleturquoise"], "",
+                css.AnsiMap["palevioletred"], "",
+                css.AnsiMap["papayawhip"], "",
+                css.AnsiMap["peachpuff"], "",
+                css.AnsiMap["peru"], "",
+                css.AnsiMap["pink"], "",
+                css.AnsiMap["plum"], "",
+                css.AnsiMap["powderblue"], "",
+                css.AnsiMap["purple"], "",
+                css.AnsiMap["red"], "",
+                css.AnsiMap["rosybrown"], "",
+                css.AnsiMap["royalblue"], "",
+                css.AnsiMap["saddlebrown"], "",
+                css.AnsiMap["salmon"], "",
+                css.AnsiMap["sandybrown"], "",
+                css.AnsiMap["seagreen"], "",
+                css.AnsiMap["seashell"], "",
+                css.AnsiMap["sienna"], "",
+                css.AnsiMap["silver"], "",
+                css.AnsiMap["skyblue"], "",
+                css.AnsiMap["slateblue"], "",
+                css.AnsiMap["slategray"], "",
+                css.AnsiMap["snow"], "",
+                css.AnsiMap["springgreen"], "",
+                css.AnsiMap["steelblue"], "",
+                css.AnsiMap["tan"], "",
+                css.AnsiMap["teal"], "",
+                css.AnsiMap["thistle"], "",
+                css.AnsiMap["tomato"], "",
+                css.AnsiMap["turquoise"], "",
+                css.AnsiMap["violet"], "",
+                css.AnsiMap["wheat"], "",
+                css.AnsiMap["white"], "",
+                css.AnsiMap["whitesmoke"], "",
+                css.AnsiMap["yellow"], "",
+                css.AnsiMap["yellowgreen"], "",
+        )
+}</span>
+
+// DecolorAnsiSol removes any of the sol ansi color escapes known to this package.
+func DecolorAnsiSol(s string) string <span class="cov8" title="1">{
+        return colorReplacerAnsiSol.Replace(s)
+}</span>
+
+// DecolorAnsiiCss removes any of the css ansi color escapes known to this package.
+func DecolorAnsiCss(s string) string <span class="cov8" title="1">{
+        return colorReplacerAnsiCss.Replace(s)
+}</span>
+
+// AnsiRGB creates a new ansi escape code based on an RGB input
+func AnsiRGB(rgb RGB) string <span class="cov8" title="1">{
+        return "\x1b[38;2;" + strconv.FormatInt(int64(rgb.R), 10) + ";" + strconv.FormatInt(int64(rgb.G), 10) + ";" + strconv.FormatInt(int64(rgb.B), 10) + "m"
+}</span>
+
+// AnsiRGBBackground creates a new background ansi escape code based on an RGB input
+func AnsiRGBBackground(rgb RGB) Ansi <span class="cov8" title="1">{
+        return Ansi("\x1b[48;2;" + strconv.FormatInt(int64(rgb.R), 10) + ";" + strconv.FormatInt(int64(rgb.G), 10) + ";" + strconv.FormatInt(int64(rgb.B), 10) + "m")
+}</span>
+</pre>
+		
+		<pre class="file" id="file1" style="display: none">// Package css provides all the css colors.
+package css
+
+import (
+        "math/rand"
+)
+
+/* ANSI Color Value Constants */
+
+const (
+        AliceBlue            = "\x1b[38;2;240;248;255m"
+        AntiqueWhite         = "\x1b[38;2;250;235;215m"
+        Aqua                 = "\x1b[38;2;0;255;255m"
+        Aquamarine           = "\x1b[38;2;127;255;212m"
+        Azure                = "\x1b[38;2;1240;255;255m"
+        Beige                = "\x1b[38;2;245;245;220m"
+        Bisque               = "\x1b[38;2;255;228;196m"
+        Black                = "\x1b[38;2;0;0;0m"
+        BlanchedAlmond       = "\x1b[38;2;255;235;205m"
+        Blue                 = "\x1b[38;2;0;0;255m"
+        BlueViolet           = "\x1b[38;2;138;43;226m"
+        Brown                = "\x1b[38;2;165;42;42m"
+        BurlyWood            = "\x1b[38;2;222;184;135m"
+        CadetBlue            = "\x1b[38;2;95;158;160m"
+        Chartreuse           = "\x1b[38;2;95;158;160m"
+        Chocolate            = "\x1b[38;2;210;105;30m"
+        Coral                = "\x1b[38;2;255;127;80m"
+        CornflowerBlue       = "\x1b[38;2;100;149;237m"
+        Cornsilk             = "\x1b[38;2;255;248;220m"
+        Crimson              = "\x1b[38;2;220;20;60m"
+        Cyan                 = "\x1b[38;2;0;255;255m"
+        DarkBlue             = "\x1b[38;2;0;0;139m"
+        DarkCyan             = "\x1b[38;2;0;139;139m"
+        DarkGoldenrod        = "\x1b[38;2;184;134;11m"
+        DarkGray             = "\x1b[38;2;169;169;169m"
+        DarkGreen            = "\x1b[38;2;0;100;0m"
+        DarkKhaki            = "\x1b[38;2;189;183;107m"
+        DarkMagenta          = "\x1b[38;2;139;0;139m"
+        DarkOliveGreen       = "\x1b[38;2;85;107;47m"
+        DarkOrange           = "\x1b[38;2;255;140;0m"
+        DarkOrchid           = "\x1b[38;2;153;50;204m"
+        DarkRed              = "\x1b[38;2;139;0;0m"
+        DarkSalmon           = "\x1b[38;2;233;150;122m"
+        DarkSeagreen         = "\x1b[38;2;143;188;143m"
+        DarkSlateBlue        = "\x1b[38;2;72;61;139m"
+        DarkSlateGray        = "\x1b[38;2;47;79;79m"
+        DarkTurquoise        = "\x1b[38;2;0;206;209m"
+        DarkViolet           = "\x1b[38;2;148;0;211m"
+        DeepPink             = "\x1b[38;2;255;20;147m"
+        DeepSkyBlue          = "\x1b[38;2;0;191;255m"
+        DimGray              = "\x1b[38;2;0;191;255m"
+        DodgerBlue           = "\x1b[38;2;30;144;255m"
+        FireBrick            = "\x1b[38;2;178;34;34m"
+        FloralWhite          = "\x1b[38;2;255;250;240m"
+        ForestGreen          = "\x1b[38;2;34;139;34m"
+        Fuchsia              = "\x1b[38;2;255;0;255m"
+        Gainsboro            = "\x1b[38;2;220;220;220m"
+        GhostWhite           = "\x1b[38;2;248;248;255m"
+        Gold                 = "\x1b[38;2;255;215;0m"
+        GoldenRod            = "\x1b[38;2;218;165;32m"
+        Gray                 = "\x1b[38;2;127;127;127m"
+        Green                = "\x1b[38;2;0;128;0m"
+        GreenYellow          = "\x1b[38;2;173;255;47m"
+        Honeydew             = "\x1b[38;2;240;255;240m"
+        HotPink              = "\x1b[38;2;255;105;180m"
+        IndianRed            = "\x1b[38;2;205;92;92m"
+        Indigo               = "\x1b[38;2;75;0;130m"
+        Ivory                = "\x1b[38;2;255;255;240m"
+        Khaki                = "\x1b[38;2;240;230;140m"
+        Lavender             = "\x1b[38;2;230;230;250m"
+        LavenderBlush        = "\x1b[38;2;255;240;245m"
+        LawnGreen            = "\x1b[38;2;124;252;0m"
+        LemonChiffon         = "\x1b[38;2;255;250;205m"
+        LightBlue            = "\x1b[38;2;173;216;230m"
+        LightCoral           = "\x1b[38;2;240;128;128m"
+        LightCyan            = "\x1b[38;2;224;255;255m"
+        LightGoldenRodYellow = "\x1b[38;2;250;250;210m"
+        LightGreen           = "\x1b[38;2;144;238;144m"
+        LightGray            = "\x1b[38;2;211;211;211m"
+        LightPink            = "\x1b[38;2;255;182;193m"
+        LightSalmon          = "\x1b[38;2;255;160;122m"
+        LightSeaGreen        = "\x1b[38;2;32;178;170m"
+        LightSkyBlue         = "\x1b[38;2;135;206;250m"
+        LightSlateGray       = "\x1b[38;2;119;136;153m"
+        LightSteelBlue       = "\x1b[38;2;176;196;222m"
+        LightYellow          = "\x1b[38;2;255;255;224m"
+        Lime                 = "\x1b[38;2;0;255;0m"
+        LimeGreen            = "\x1b[38;2;50;205;50m"
+        Linen                = "\x1b[38;2;250;240;230m"
+        Magenta              = "\x1b[38;2;255;0;255m"
+        Maroon               = "\x1b[38;2;128;0;0m"
+        MediumAquamarine     = "\x1b[38;2;102;205;170m"
+        MediumBlue           = "\x1b[38;2;0;0;205m"
+        MediumOrchid         = "\x1b[38;2;186;85;211m"
+        MediumPurple         = "\x1b[38;2;147;112;219m"
+        MediumSeaGreen       = "\x1b[38;2;60;179;113m"
+        MediumSlateBlue      = "\x1b[38;2;123;104;238m"
+        MediumSpringGreen    = "\x1b[38;2;0;250;154m"
+        MediumTurquoise      = "\x1b[38;2;72;209;204m"
+        MediumVioletRed      = "\x1b[38;2;199;21;133m"
+        MidnightBlue         = "\x1b[38;2;25;25;112m"
+        MintCream            = "\x1b[38;2;245;255;250m"
+        MistyRose            = "\x1b[38;2;255;228;225m"
+        Moccasin             = "\x1b[38;2;255;228;181m"
+        NavajoWhite          = "\x1b[38;2;255;222;173m"
+        Navy                 = "\x1b[38;2;0;0;128m"
+        NavyBlue             = "\x1b[38;2;159;175;223m"
+        OldLace              = "\x1b[38;2;253;245;230m"
+        Olive                = "\x1b[38;2;128;128;0m"
+        OliveDrab            = "\x1b[38;2;107;142;35m"
+        Orange               = "\x1b[38;2;255;165;0m"
+        OrangeRed            = "\x1b[38;2;255;69;0m"
+        Orchid               = "\x1b[38;2;218;112;214m"
+        PaleGoldenRod        = "\x1b[38;2;238;232;170m"
+        PaleGreen            = "\x1b[38;2;152;251;152m"
+        PaleTurquoise        = "\x1b[38;2;175;238;238m"
+        PaleVioletRed        = "\x1b[38;2;219;112;147m"
+        PapayaWhip           = "\x1b[38;2;255;239;213m"
+        PeachPuff            = "\x1b[38;2;255;218;185m"
+        Peru                 = "\x1b[38;2;205;133;63m"
+        Pink                 = "\x1b[38;2;255;192;203m"
+        Plum                 = "\x1b[38;2;221;160;221m"
+        PowderBlue           = "\x1b[38;2;176;224;230m"
+        Purple               = "\x1b[38;2;128;0;128m"
+        RebeccaPurple        = "\x1b[38:2;102;51;153m"
+        Red                  = "\x1b[38;2;255;0;0m"
+        RosyBrown            = "\x1b[38;2;188;143;143m"
+        RoyalBlue            = "\x1b[38;2;65;105;225m"
+        SaddleBrown          = "\x1b[38;2;139;69;19m"
+        Salmon               = "\x1b[38;2;250;128;114m"
+        SandyBrown           = "\x1b[38;2;244;164;96m"
+        SeaGreen             = "\x1b[38;2;46;139;87m"
+        Seashell             = "\x1b[38;2;255;245;238m"
+        Sienna               = "\x1b[38;2;160;82;45m"
+        Silver               = "\x1b[38;2;192;192;192m"
+        SkyBlue              = "\x1b[38;2;135;206;235m"
+        SlateBlue            = "\x1b[38;2;106;90;205m"
+        SlateGray            = "\x1b[38;2;112;128;144m"
+        Snow                 = "\x1b[38;2;255;250;250m"
+        SpringGreen          = "\x1b[38;2;0;255;127m"
+        SteelBlue            = "\x1b[38;2;70;130;180m"
+        Tan                  = "\x1b[38;2;210;180;140m"
+        Teal                 = "\x1b[38;2;0;128;128m"
+        Thistle              = "\x1b[38;2;216;191;216m"
+        Tomato               = "\x1b[38;2;255;99;71m"
+        Turquoise            = "\x1b[38;2;64;224;208m"
+        Violet               = "\x1b[38;2;238;130;238m"
+        Wheat                = "\x1b[38;2;245;222;179m"
+        White                = "\x1b[38;2;255;255;255m"
+        WhiteSmoke           = "\x1b[38;2;245;245;245m"
+        Yellow               = "\x1b[38;2;255;255;0m"
+        YellowGreen          = "\x1b[38;2;139;205;50m"
+
+        AliceBlueBackground            = "\x1b[48;2;240;248;255m"
+        AntiqueWhiteBackground         = "\x1b[48;2;250;235;215m"
+        AquaBackground                 = "\x1b[48;2;0;255;255m"
+        AquamarineBackground           = "\x1b[48;2;127;255;212m"
+        AzureBackground                = "\x1b[48;2;1240;255;255m"
+        BeigeBackground                = "\x1b[48;2;245;245;220m"
+        BisqueBackground               = "\x1b[48;2;255;228;196m"
+        BlackBackground                = "\x1b[48;2;0;0;0m"
+        BlanchedAlmondBackground       = "\x1b[48;2;255;235;205m"
+        BlueBackground                 = "\x1b[48;2;0;0;255m"
+        BlueVioletBackground           = "\x1b[48;2;138;43;226m"
+        BrownBackground                = "\x1b[48;2;165;42;42m"
+        BurlyWoodBackground            = "\x1b[48;2;222;184;135m"
+        CadetBlueBackground            = "\x1b[48;2;95;158;160m"
+        ChartreuseBackground           = "\x1b[48;2;95;158;160m"
+        ChocolateBackground            = "\x1b[48;2;210;105;30m"
+        CoralBackground                = "\x1b[48;2;255;127;80m"
+        CornflowerBlueBackground       = "\x1b[48;2;100;149;237m"
+        CornsilkBackground             = "\x1b[48;2;255;248;220m"
+        CrimsonBackground              = "\x1b[48;2;220;20;60m"
+        CyanBackground                 = "\x1b[48;2;0;255;255m"
+        DarkBlueBackground             = "\x1b[48;2;0;0;139m"
+        DarkCyanBackground             = "\x1b[48;2;0;139;139m"
+        DarkGoldenrodBackground        = "\x1b[48;2;184;134;11m"
+        DarkGrayBackground             = "\x1b[48;2;169;169;169m"
+        DarkGreenBackground            = "\x1b[48;2;0;100;0m"
+        DarkKhakiBackground            = "\x1b[48;2;189;183;107m"
+        DarkMagentaBackground          = "\x1b[48;2;139;0;139m"
+        DarkOliveGreenBackground       = "\x1b[48;2;85;107;47m"
+        DarkOrangeBackground           = "\x1b[48;2;255;140;0m"
+        DarkOrchidBackground           = "\x1b[48;2;153;50;204m"
+        DarkRedBackground              = "\x1b[48;2;139;0;0m"
+        DarkSalmonBackground           = "\x1b[48;2;233;150;122m"
+        DarkSeagreenBackground         = "\x1b[48;2;143;188;143m"
+        DarkSlateBlueBackground        = "\x1b[48;2;72;61;139m"
+        DarkSlateGrayBackground        = "\x1b[48;2;47;79;79m"
+        DarkTurquoiseBackground        = "\x1b[48;2;0;206;209m"
+        DarkVioletBackground           = "\x1b[48;2;148;0;211m"
+        DeepPinkBackground             = "\x1b[48;2;255;20;147m"
+        DeepSkyBlueBackground          = "\x1b[48;2;0;191;255m"
+        DimGrayBackground              = "\x1b[48;2;0;191;255m"
+        DodgerBlueBackground           = "\x1b[48;2;30;144;255m"
+        FireBrickBackground            = "\x1b[48;2;178;34;34m"
+        FloralWhiteBackground          = "\x1b[48;2;255;250;240m"
+        ForestGreenBackground          = "\x1b[48;2;34;139;34m"
+        FuchsiaBackground              = "\x1b[48;2;255;0;255m"
+        GainsboroBackground            = "\x1b[48;2;220;220;220m"
+        GhostWhiteBackground           = "\x1b[48;2;248;248;255m"
+        GoldBackground                 = "\x1b[48;2;255;215;0m"
+        GoldenRodBackground            = "\x1b[48;2;218;165;32m"
+        GrayBackground                 = "\x1b[48;2;127;127;127m"
+        GreenBackground                = "\x1b[48;2;0;128;0m"
+        GreenYellowBackground          = "\x1b[48;2;173;255;47m"
+        HoneydewBackground             = "\x1b[48;2;240;255;240m"
+        HotPinkBackground              = "\x1b[48;2;255;105;180m"
+        IndianRedBackground            = "\x1b[48;2;205;92;92m"
+        IndigoBackground               = "\x1b[48;2;75;0;130m"
+        IvoryBackground                = "\x1b[48;2;255;255;240m"
+        KhakiBackground                = "\x1b[48;2;240;230;140m"
+        LavenderBackground             = "\x1b[48;2;230;230;250m"
+        LavenderBlushBackground        = "\x1b[48;2;255;240;245m"
+        LawnGreenBackground            = "\x1b[48;2;124;252;0m"
+        LemonChiffonBackground         = "\x1b[48;2;255;250;205m"
+        LightBlueBackground            = "\x1b[48;2;173;216;230m"
+        LightCoralBackground           = "\x1b[48;2;240;128;128m"
+        LightCyanBackground            = "\x1b[48;2;224;255;255m"
+        LightGoldenRodYellowBackground = "\x1b[48;2;250;250;210m"
+        LightGreenBackground           = "\x1b[48;2;144;238;144m"
+        LightGrayBackground            = "\x1b[48;2;211;211;211m"
+        LightPinkBackground            = "\x1b[48;2;255;182;193m"
+        LightSalmonBackground          = "\x1b[48;2;255;160;122m"
+        LightSeaGreenBackground        = "\x1b[48;2;32;178;170m"
+        LightSkyBlueBackground         = "\x1b[48;2;135;206;250m"
+        LightSlateGrayBackground       = "\x1b[48;2;119;136;153m"
+        LightSteelBlueBackground       = "\x1b[48;2;176;196;222m"
+        LightYellowBackground          = "\x1b[48;2;255;255;224m"
+        LimeBackground                 = "\x1b[48;2;0;255;0m"
+        LimeGreenBackground            = "\x1b[48;2;50;205;50m"
+        LinenBackground                = "\x1b[48;2;250;240;230m"
+        MagentaBackground              = "\x1b[48;2;255;0;255m"
+        MaroonBackground               = "\x1b[48;2;128;0;0m"
+        MediumAquamarineBackground     = "\x1b[48;2;102;205;170m"
+        MediumBlueBackground           = "\x1b[48;2;0;0;205m"
+        MediumOrchidBackground         = "\x1b[48;2;186;85;211m"
+        MediumPurpleBackground         = "\x1b[48;2;147;112;219m"
+        MediumSeaGreenBackground       = "\x1b[48;2;60;179;113m"
+        MediumSlateBlueBackground      = "\x1b[48;2;123;104;238m"
+        MediumSpringGreenBackground    = "\x1b[48;2;0;250;154m"
+        MediumTurquoiseBackground      = "\x1b[48;2;72;209;204m"
+        MediumVioletRedBackground      = "\x1b[48;2;199;21;133m"
+        MidnightBlueBackground         = "\x1b[48;2;25;25;112m"
+        MintCreamBackground            = "\x1b[48;2;245;255;250m"
+        MistyRoseBackground            = "\x1b[48;2;255;228;225m"
+        MoccasinBackground             = "\x1b[48;2;255;228;181m"
+        NavajoWhiteBackground          = "\x1b[48;2;255;222;173m"
+        NavyBackground                 = "\x1b[48;2;0;0;128m"
+        NavyBlueBackground             = "\x1b[48;2;159;175;223m"
+        OldLaceBackground              = "\x1b[48;2;253;245;230m"
+        OliveBackground                = "\x1b[48;2;128;128;0m"
+        OliveDrabBackground            = "\x1b[48;2;107;142;35m"
+        OrangeBackground               = "\x1b[48;2;255;165;0m"
+        OrangeRedBackground            = "\x1b[48;2;255;69;0m"
+        OrchidBackground               = "\x1b[48;2;218;112;214m"
+        PaleGoldenRodBackground        = "\x1b[48;2;238;232;170m"
+        PaleGreenBackground            = "\x1b[48;2;152;251;152m"
+        PaleTurquoiseBackground        = "\x1b[48;2;175;238;238m"
+        PaleVioletRedBackground        = "\x1b[48;2;219;112;147m"
+        PapayaWhipBackground           = "\x1b[48;2;255;239;213m"
+        PeachPuffBackground            = "\x1b[48;2;255;218;185m"
+        PeruBackground                 = "\x1b[48;2;205;133;63m"
+        PinkBackground                 = "\x1b[48;2;255;192;203m"
+        PlumBackground                 = "\x1b[48;2;221;160;221m"
+        PowderBlueBackground           = "\x1b[48;2;176;224;230m"
+        PurpleBackground               = "\x1b[48;2;128;0;128m"
+        RebeccaPurpleBackground        = "\x1b[38:2;102;51;153m"
+        RedBackground                  = "\x1b[48;2;255;0;0m"
+        RosyBrownBackground            = "\x1b[48;2;188;143;143m"
+        RoyalBlueBackground            = "\x1b[48;2;65;105;225m"
+        SaddleBrownBackground          = "\x1b[48;2;139;69;19m"
+        SalmonBackground               = "\x1b[48;2;250;128;114m"
+        SandyBrownBackground           = "\x1b[48;2;244;164;96m"
+        SeaGreenBackground             = "\x1b[48;2;46;139;87m"
+        SeashellBackground             = "\x1b[48;2;255;245;238m"
+        SiennaBackground               = "\x1b[48;2;160;82;45m"
+        SilverBackground               = "\x1b[48;2;192;192;192m"
+        SkyBlueBackground              = "\x1b[48;2;135;206;235m"
+        SlateBlueBackground            = "\x1b[48;2;106;90;205m"
+        SlateGrayBackground            = "\x1b[48;2;112;128;144m"
+        SnowBackground                 = "\x1b[48;2;255;250;250m"
+        SpringGreenBackground          = "\x1b[48;2;0;255;127m"
+        SteelBlueBackground            = "\x1b[48;2;70;130;180m"
+        TanBackground                  = "\x1b[48;2;210;180;140m"
+        TealBackground                 = "\x1b[48;2;0;128;128m"
+        ThistleBackground              = "\x1b[48;2;216;191;216m"
+        TomatoBackground               = "\x1b[48;2;255;99;71m"
+        TurquoiseBackground            = "\x1b[48;2;64;224;208m"
+        VioletBackground               = "\x1b[48;2;238;130;238m"
+        WheatBackground                = "\x1b[48;2;245;222;179m"
+        WhiteBackground                = "\x1b[48;2;255;255;255m"
+        WhiteSmokeBackground           = "\x1b[48;2;245;245;245m"
+        YellowBackground               = "\x1b[48;2;255;255;0m"
+        YellowGreenBackground          = "\x1b[48;2;139;205;50m"
+
+        // Extra ANSI escape codes
+        Reset = "\x1b[0m"
+        X     = "\x1b[0m"
+)
+
+// HexMap is a map of all css colors matched with their corresponding
+// decimal values
+var HexMap = map[string]int32{
+        "aliceblue":            0xF0F8FF,
+        "antiquewhite":         0xFAEBD7,
+        "aqua":                 0x00FFFF,
+        "aquamarine":           0x7FFFD4,
+        "azure":                0xF0FFFF,
+        "beige":                0xF5F5DC,
+        "black":                0x000000,
+        "bisque":               0xFFE4C4,
+        "blanchedalmond":       0xFFEBCD,
+        "blue":                 0x0000FF,
+        "blueviolet":           0x8A2BE2,
+        "brown":                0xA52A2A,
+        "burlywood":            0xDEB887,
+        "cadetblue":            0x5F9EA0,
+        "chartreuse":           0x7FFF00,
+        "chocolate":            0xD2691E,
+        "coral":                0xFF7F50,
+        "cornflowerblue":       0x6495ED,
+        "cornsilk":             0xFFF8DC,
+        "crimson":              0xDC143C,
+        "cyan":                 0x00FFFF,
+        "darkblue":             0x00008B,
+        "darkcyan":             0x008B8B,
+        "darkgoldenrod":        0xB8860B,
+        "darkgray":             0xA9A9A9,
+        "darkgreen":            0x006400,
+        "darkkhaki":            0xBDB76B,
+        "darkmagenta":          0x8B008B,
+        "darkolivegreen":       0x556B2F,
+        "darkorange":           0xFF8C00,
+        "darkorchid":           0x9932CC,
+        "darkred":              0x8B0000,
+        "darksalmon":           0xE9967A,
+        "darkseagreen":         0x8FBC8F,
+        "darkslateblue":        0x483D8B,
+        "darkslategray":        0x2F4F4F,
+        "darkturquoise":        0x00CED1,
+        "darkviolet":           0x9400D3,
+        "deeppink":             0xFF1493,
+        "deepskyblue":          0x00BFFF,
+        "dimgray":              0x696969,
+        "dodgerblue":           0x1E90FF,
+        "firebrick":            0xB22222,
+        "floralwhite":          0xFFFAF0,
+        "forestgreen":          0x228B22,
+        "fuchsia":              0xFF00FF,
+        "gainsboro":            0xDCDCDC,
+        "ghostwhite":           0xF8F8FF,
+        "gold":                 0xFFD700,
+        "goldenrod":            0xDAA520,
+        "gray":                 0x808080,
+        "green":                0x008000,
+        "greenyellow":          0xADFF2F,
+        "honeydew":             0xF0FFF0,
+        "hotpink":              0xFF69B4,
+        "indianred":            0xCD5C5C,
+        "indigo":               0x4B0082,
+        "ivory":                0xFFFFF0,
+        "khaki":                0xF0E68C,
+        "lavender":             0xE6E6FA,
+        "lavenderblush":        0xFFF0F5,
+        "lawngreen":            0x7CFC00,
+        "lemonchiffon":         0xFFFACD,
+        "lightblue":            0xADD8E6,
+        "lightcoral":           0xF08080,
+        "lightcyan":            0xE0FFFF,
+        "lightgoldenrodyellow": 0xFAFAD2,
+        "lightgray":            0xD3D3D3,
+        "lightgreen":           0x90EE90,
+        "lightpink":            0xFFB6C1,
+        "lightsalmon":          0xFFA07A,
+        "lightseagreen":        0x20B2AA,
+        "lightskyblue":         0x87CEFA,
+        "lightslategray":       0x778899,
+        "lightsteelblue":       0xB0C4DE,
+        "lightyellow":          0xFFFFE0,
+        "lime":                 0x00FF00,
+        "limegreen":            0x32CD32,
+        "linen":                0xFAF0E6,
+        "magenta":              0xFF00FF,
+        "maroon":               0x800000,
+        "mediumaquamarine":     0x66CDAA,
+        "mediumblue":           0x0000CD,
+        "mediumorchid":         0xBA55D3,
+        "mediumpurple":         0x9370DB,
+        "mediumseagreen":       0x3CB371,
+        "mediumslateblue":      0x7B68EE,
+        "mediumspringgreen":    0x00FA9A,
+        "mediumturquoise":      0x48D1CC,
+        "mediumvioletred":      0xC71585,
+        "midnightblue":         0x191970,
+        "mintcream":            0xF5FFFA,
+        "mistyrose":            0xFFE4E1,
+        "moccasin":             0xFFE4B5,
+        "navajowhite":          0xFFDEAD,
+        "navy":                 0x000080,
+        "navyblue":             0x9FAFDF,
+        "oldlace":              0xFDF5E6,
+        "olive":                0x808000,
+        "olivedrab":            0x6B8E23,
+        "orange":               0xFFA500,
+        "orangered":            0xFF4500,
+        "orchid":               0xDA70D6,
+        "palegoldenrod":        0xEEE8AA,
+        "palegreen":            0x98FB98,
+        "paleturquoise":        0xAFEEEE,
+        "palevioletred":        0xDB7093,
+        "papayawhip":           0xFFEFD5,
+        "peachpuff":            0xFFDAB9,
+        "peru":                 0xCD853F,
+        "pink":                 0xFFC0CB,
+        "plum":                 0xDDA0DD,
+        "powderblue":           0xB0E0E6,
+        "purple":               0x800080,
+        "red":                  0xFF0000,
+        "rebeccapurple":        0x663399,
+        "rosybrown":            0xBC8F8F,
+        "royalblue":            0x4169E1,
+        "saddlebrown":          0x8B4513,
+        "salmon":               0xFA8072,
+        "sandybrown":           0xF4A460,
+        "seagreen":             0x2E8B57,
+        "seashell":             0xFFF5EE,
+        "sienna":               0xA0522D,
+        "silver":               0xC0C0C0,
+        "skyblue":              0x87CEEB,
+        "slateblue":            0x6A5ACD,
+        "slategray":            0x708090,
+        "snow":                 0xFFFAFA,
+        "springgreen":          0x00FF7F,
+        "steelblue":            0x4682B4,
+        "tan":                  0xD2B48C,
+        "teal":                 0x008080,
+        "thistle":              0xD8BFD8,
+        "tomato":               0xFF6347,
+        "turquoise":            0x40E0D0,
+        "violet":               0xEE82EE,
+        "wheat":                0xF5DEB3,
+        "white":                0xFFFFFF,
+        "whitesmoke":           0xF5F5F5,
+        "yellow":               0xFFFF00,
+        "yellowgreen":          0x9ACD32,
+}
+
+// AnsiMap is a map that contains all of the css color names and their
+// corresponding ansi escape codes for text color
+var AnsiMap = map[string]string{
+        "aliceblue":            "\x1b[38;2;240;248;255m",
+        "antiquewhite":         "\x1b[38;2;250;235;215m",
+        "aqua":                 "\x1b[38;2;0;255;255m",
+        "aquamarine":           "\x1b[38;2;127;255;212m",
+        "azure":                "\x1b[38;2;1240;255;255m",
+        "beige":                "\x1b[38;2;245;245;220m",
+        "bisque":               "\x1b[38;2;255;228;196m",
+        "black":                "\x1b[38;2;0;0;0m",
+        "blanchedalmond":       "\x1b[38;2;255;235;205m",
+        "blue":                 "\x1b[38;2;0;0;255m",
+        "blueviolet":           "\x1b[38;2;138;43;226m",
+        "brown":                "\x1b[38;2;165;42;42m",
+        "burlywood":            "\x1b[38;2;222;184;135m",
+        "cadetblue":            "\x1b[38;2;95;158;160m",
+        "chartreuse":           "\x1b[38;2;95;158;160m",
+        "chocolate":            "\x1b[38;2;210;105;30m",
+        "coral":                "\x1b[38;2;255;127;80m",
+        "cornflowerblue":       "\x1b[38;2;100;149;237m",
+        "cornsilk":             "\x1b[38;2;255;248;220m",
+        "crimson":              "\x1b[38;2;220;20;60m",
+        "cyan":                 "\x1b[38;2;0;255;255m",
+        "darkblue":             "\x1b[38;2;0;0;139m",
+        "darkcyan":             "\x1b[38;2;0;139;139m",
+        "darkgoldenrod":        "\x1b[38;2;184;134;11m",
+        "darkgray":             "\x1b[38;2;169;169;169m",
+        "darkgreen":            "\x1b[38;2;0;100;0m",
+        "darkkhaki":            "\x1b[38;2;189;183;107m",
+        "darkmagenta":          "\x1b[38;2;139;0;139m",
+        "darkolivegreen":       "\x1b[38;2;85;107;47m",
+        "darkorange":           "\x1b[38;2;255;140;0m",
+        "darkorchid":           "\x1b[38;2;153;50;204m",
+        "darkred":              "\x1b[38;2;139;0;0m",
+        "darksalmon":           "\x1b[38;2;233;150;122m",
+        "darkseagreen":         "\x1b[38;2;143;188;143m",
+        "darkslateblue":        "\x1b[38;2;72;61;139m",
+        "darkslategray":        "\x1b[38;2;47;79;79m",
+        "darkturquoise":        "\x1b[38;2;0;206;209m",
+        "darkviolet":           "\x1b[38;2;148;0;211m",
+        "deeppink":             "\x1b[38;2;255;20;147m",
+        "deepskyblue":          "\x1b[38;2;0;191;255m",
+        "dimgray":              "\x1b[38;2;0;191;255m",
+        "dodgerblue":           "\x1b[38;2;30;144;255m",
+        "firebrick":            "\x1b[38;2;178;34;34m",
+        "floralwhite":          "\x1b[38;2;255;250;240m",
+        "forestgreen":          "\x1b[38;2;34;139;34m",
+        "fuchsia":              "\x1b[38;2;255;0;255m",
+        "gainsboro":            "\x1b[38;2;220;220;220m",
+        "ghostwhite":           "\x1b[38;2;248;248;255m",
+        "gold":                 "\x1b[38;2;255;215;0m",
+        "goldenrod":            "\x1b[38;2;218;165;32m",
+        "gray":                 "\x1b[38;2;127;127;127m",
+        "green":                "\x1b[38;2;0;128;0m",
+        "greenyellow":          "\x1b[38;2;173;255;47m",
+        "honeydew":             "\x1b[38;2;240;255;240m",
+        "hotpink":              "\x1b[38;2;255;105;180m",
+        "indianred":            "\x1b[38;2;205;92;92m",
+        "indigo":               "\x1b[38;2;75;0;130m",
+        "ivory":                "\x1b[38;2;255;255;240m",
+        "khaki":                "\x1b[38;2;240;230;140m",
+        "lavender":             "\x1b[38;2;230;230;250m",
+        "lavenderblush":        "\x1b[38;2;255;240;245m",
+        "lawngreen":            "\x1b[38;2;124;252;0m",
+        "lemonchiffon":         "\x1b[38;2;255;250;205m",
+        "lightblue":            "\x1b[38;2;173;216;230m",
+        "lightcoral":           "\x1b[38;2;240;128;128m",
+        "lightcyan":            "\x1b[38;2;224;255;255m",
+        "lightgoldenrodyellow": "\x1b[38;2;250;250;210m",
+        "lightgreen":           "\x1b[38;2;144;238;144m",
+        "lightgray":            "\x1b[38;2;211;211;211m",
+        "lightpink":            "\x1b[38;2;255;182;193m",
+        "lightsalmon":          "\x1b[38;2;255;160;122m",
+        "lightseagreen":        "\x1b[38;2;32;178;170m",
+        "lightskyblue":         "\x1b[38;2;135;206;250m",
+        "lightslategray":       "\x1b[38;2;119;136;153m",
+        "lightsteelblue":       "\x1b[38;2;176;196;222m",
+        "lightyellow":          "\x1b[38;2;255;255;224m",
+        "lime":                 "\x1b[38;2;0;255;0m",
+        "limegreen":            "\x1b[38;2;50;205;50m",
+        "linen":                "\x1b[38;2;250;240;230m",
+        "magenta":              "\x1b[38;2;255;0;255m",
+        "maroon":               "\x1b[38;2;128;0;0m",
+        "mediumaquamarine":     "\x1b[38;2;102;205;170m",
+        "mediumblue":           "\x1b[38;2;0;0;205m",
+        "mediumorchid":         "\x1b[38;2;186;85;211m",
+        "mediumpurple":         "\x1b[38;2;147;112;219m",
+        "mediumseagreen":       "\x1b[38;2;60;179;113m",
+        "mediumslateblue":      "\x1b[38;2;123;104;238m",
+        "mediumspringgreen":    "\x1b[38;2;0;250;154m",
+        "mediumturquoise":      "\x1b[38;2;72;209;204m",
+        "mediumvioletred":      "\x1b[38;2;199;21;133m",
+        "midnightblue":         "\x1b[38;2;25;25;112m",
+        "mintcream":            "\x1b[38;2;245;255;250m",
+        "mistyrose":            "\x1b[38;2;255;228;225m",
+        "moccasin":             "\x1b[38;2;255;228;181m",
+        "navajowhite":          "\x1b[38;2;255;222;173m",
+        "navy":                 "\x1b[38;2;0;0;128m",
+        "navyblue":             "\x1b[38;2;159;175;223m",
+        "oldlace":              "\x1b[38;2;253;245;230m",
+        "olive":                "\x1b[38;2;128;128;0m",
+        "olivedrab":            "\x1b[38;2;107;142;35m",
+        "orange":               "\x1b[38;2;255;165;0m",
+        "orangered":            "\x1b[38;2;255;69;0m",
+        "orchid":               "\x1b[38;2;218;112;214m",
+        "palegoldenrod":        "\x1b[38;2;238;232;170m",
+        "palegreen":            "\x1b[38;2;152;251;152m",
+        "paleturquoise":        "\x1b[38;2;175;238;238m",
+        "palevioletred":        "\x1b[38;2;219;112;147m",
+        "papayawhip":           "\x1b[38;2;255;239;213m",
+        "peachpuff":            "\x1b[38;2;255;218;185m",
+        "peru":                 "\x1b[38;2;205;133;63m",
+        "pink":                 "\x1b[38;2;255;192;203m",
+        "plum":                 "\x1b[38;2;221;160;221m",
+        "powderblue":           "\x1b[38;2;176;224;230m",
+        "purple":               "\x1b[38;2;128;0;128m",
+        "red":                  "\x1b[38;2;255;0;0m",
+        "rosybrown":            "\x1b[38;2;188;143;143m",
+        "royalblue":            "\x1b[38;2;65;105;225m",
+        "saddlebrown":          "\x1b[38;2;139;69;19m",
+        "salmon":               "\x1b[38;2;250;128;114m",
+        "sandybrown":           "\x1b[38;2;244;164;96m",
+        "seagreen":             "\x1b[38;2;46;139;87m",
+        "seashell":             "\x1b[38;2;255;245;238m",
+        "sienna":               "\x1b[38;2;160;82;45m",
+        "silver":               "\x1b[38;2;192;192;192m",
+        "skyblue":              "\x1b[38;2;135;206;235m",
+        "slateblue":            "\x1b[38;2;106;90;205m",
+        "slategray":            "\x1b[38;2;112;128;144m",
+        "snow":                 "\x1b[38;2;255;250;250m",
+        "springgreen":          "\x1b[38;2;0;255;127m",
+        "steelblue":            "\x1b[38;2;70;130;180m",
+        "tan":                  "\x1b[38;2;210;180;140m",
+        "teal":                 "\x1b[38;2;0;128;128m",
+        "thistle":              "\x1b[38;2;216;191;216m",
+        "tomato":               "\x1b[38;2;255;99;71m",
+        "turquoise":            "\x1b[38;2;64;224;208m",
+        "violet":               "\x1b[38;2;238;130;238m",
+        "wheat":                "\x1b[38;2;245;222;179m",
+        "white":                "\x1b[38;2;255;255;255m",
+        "whitesmoke":           "\x1b[38;2;245;245;245m",
+        "yellow":               "\x1b[38;2;255;255;0m",
+        "yellowgreen":          "\x1b[38;2;139;205;50m",
+}
+
+// AnsiBackgroundMap is a map of all css color names matched with their
+// corresponding ansi escape codes for backgrounds
+var AnsiBackgroundMap = map[string]string{
+        "alicebluebackground":            "\x1b[48;2;240;248;255m",
+        "antiquewhitebackground":         "\x1b[48;2;250;235;215m",
+        "aquabackground":                 "\x1b[48;2;0;255;255m",
+        "aquamarinebackground":           "\x1b[48;2;127;255;212m",
+        "azurebackground":                "\x1b[48;2;1240;255;255m",
+        "beigebackground":                "\x1b[48;2;245;245;220m",
+        "bisquebackground":               "\x1b[48;2;255;228;196m",
+        "blackbackground":                "\x1b[48;2;0;0;0m",
+        "blanchedalmondbackground":       "\x1b[48;2;255;235;205m",
+        "bluebackground":                 "\x1b[48;2;0;0;255m",
+        "bluevioletbackground":           "\x1b[48;2;138;43;226m",
+        "brownbackground":                "\x1b[48;2;165;42;42m",
+        "burlywoodbackground":            "\x1b[48;2;222;184;135m",
+        "cadetbluebackground":            "\x1b[48;2;95;158;160m",
+        "chartreusebackground":           "\x1b[48;2;95;158;160m",
+        "chocolatebackground":            "\x1b[48;2;210;105;30m",
+        "coralbackground":                "\x1b[48;2;255;127;80m",
+        "cornflowerbluebackground":       "\x1b[48;2;100;149;237m",
+        "cornsilkbackground":             "\x1b[48;2;255;248;220m",
+        "crimsonbackground":              "\x1b[48;2;220;20;60m",
+        "cyanbackground":                 "\x1b[48;2;0;255;255m",
+        "darkbluebackground":             "\x1b[48;2;0;0;139m",
+        "darkcyanbackground":             "\x1b[48;2;0;139;139m",
+        "darkgoldenrodbackground":        "\x1b[48;2;184;134;11m",
+        "darkgraybackground":             "\x1b[48;2;169;169;169m",
+        "darkgreenbackground":            "\x1b[48;2;0;100;0m",
+        "darkkhakibackground":            "\x1b[48;2;189;183;107m",
+        "darkmagentabackground":          "\x1b[48;2;139;0;139m",
+        "darkolivegreenbackground":       "\x1b[48;2;85;107;47m",
+        "darkorangebackground":           "\x1b[48;2;255;140;0m",
+        "darkorchidbackground":           "\x1b[48;2;153;50;204m",
+        "darkredbackground":              "\x1b[48;2;139;0;0m",
+        "darksalmonbackground":           "\x1b[48;2;233;150;122m",
+        "darkseagreenbackground":         "\x1b[48;2;143;188;143m",
+        "darkslatebluebackground":        "\x1b[48;2;72;61;139m",
+        "darkslategraybackground":        "\x1b[48;2;47;79;79m",
+        "darkturquoisebackground":        "\x1b[48;2;0;206;209m",
+        "darkvioletbackground":           "\x1b[48;2;148;0;211m",
+        "deeppinkbackground":             "\x1b[48;2;255;20;147m",
+        "deepskybluebackground":          "\x1b[48;2;0;191;255m",
+        "dimgraybackground":              "\x1b[48;2;0;191;255m",
+        "dodgerbluebackground":           "\x1b[48;2;30;144;255m",
+        "firebrickbackground":            "\x1b[48;2;178;34;34m",
+        "floralwhitebackground":          "\x1b[48;2;255;250;240m",
+        "forestgreenbackground":          "\x1b[48;2;34;139;34m",
+        "fuchsiabackground":              "\x1b[48;2;255;0;255m",
+        "gainsborobackground":            "\x1b[48;2;220;220;220m",
+        "ghostwhitebackground":           "\x1b[48;2;248;248;255m",
+        "goldbackground":                 "\x1b[48;2;255;215;0m",
+        "goldenrodbackground":            "\x1b[48;2;218;165;32m",
+        "graybackground":                 "\x1b[48;2;127;127;127m",
+        "greenbackground":                "\x1b[48;2;0;128;0m",
+        "greenyellowbackground":          "\x1b[48;2;173;255;47m",
+        "honeydewbackground":             "\x1b[48;2;240;255;240m",
+        "hotpinkbackground":              "\x1b[48;2;255;105;180m",
+        "indianredbackground":            "\x1b[48;2;205;92;92m",
+        "indigobackground":               "\x1b[48;2;75;0;130m",
+        "ivorybackground":                "\x1b[48;2;255;255;240m",
+        "khakibackground":                "\x1b[48;2;240;230;140m",
+        "lavenderbackground":             "\x1b[48;2;230;230;250m",
+        "lavenderblushbackground":        "\x1b[48;2;255;240;245m",
+        "lawngreenbackground":            "\x1b[48;2;124;252;0m",
+        "lemonchiffonbackground":         "\x1b[48;2;255;250;205m",
+        "lightbluebackground":            "\x1b[48;2;173;216;230m",
+        "lightcoralbackground":           "\x1b[48;2;240;128;128m",
+        "lightcyanbackground":            "\x1b[48;2;224;255;255m",
+        "lightgoldenrodyellowbackground": "\x1b[48;2;250;250;210m",
+        "lightgreenbackground":           "\x1b[48;2;144;238;144m",
+        "lightgraybackground":            "\x1b[48;2;211;211;211m",
+        "lightpinkbackground":            "\x1b[48;2;255;182;193m",
+        "lightsalmonbackground":          "\x1b[48;2;255;160;122m",
+        "lightseagreenbackground":        "\x1b[48;2;32;178;170m",
+        "lightskybluebackground":         "\x1b[48;2;135;206;250m",
+        "lightslategraybackground":       "\x1b[48;2;119;136;153m",
+        "lightsteelbluebackground":       "\x1b[48;2;176;196;222m",
+        "lightyellowbackground":          "\x1b[48;2;255;255;224m",
+        "limebackground":                 "\x1b[48;2;0;255;0m",
+        "limegreenbackground":            "\x1b[48;2;50;205;50m",
+        "linenbackground":                "\x1b[48;2;250;240;230m",
+        "magentabackground":              "\x1b[48;2;255;0;255m",
+        "maroonbackground":               "\x1b[48;2;128;0;0m",
+        "mediumaquamarinebackground":     "\x1b[48;2;102;205;170m",
+        "mediumbluebackground":           "\x1b[48;2;0;0;205m",
+        "mediumorchidbackground":         "\x1b[48;2;186;85;211m",
+        "mediumpurplebackground":         "\x1b[48;2;147;112;219m",
+        "mediumseagreenbackground":       "\x1b[48;2;60;179;113m",
+        "mediumslatebluebackground":      "\x1b[48;2;123;104;238m",
+        "mediumspringgreenbackground":    "\x1b[48;2;0;250;154m",
+        "mediumturquoisebackground":      "\x1b[48;2;72;209;204m",
+        "mediumvioletredbackground":      "\x1b[48;2;199;21;133m",
+        "midnightbluebackground":         "\x1b[48;2;25;25;112m",
+        "mintcreambackground":            "\x1b[48;2;245;255;250m",
+        "mistyrosebackground":            "\x1b[48;2;255;228;225m",
+        "moccasinbackground":             "\x1b[48;2;255;228;181m",
+        "navajowhitebackground":          "\x1b[48;2;255;222;173m",
+        "navybackground":                 "\x1b[48;2;0;0;128m",
+        "navybluebackground":             "\x1b[48;2;159;175;223m",
+        "oldlacebackground":              "\x1b[48;2;253;245;230m",
+        "olivebackground":                "\x1b[48;2;128;128;0m",
+        "olivedrabbackground":            "\x1b[48;2;107;142;35m",
+        "orangebackground":               "\x1b[48;2;255;165;0m",
+        "orangeredbackground":            "\x1b[48;2;255;69;0m",
+        "orchidbackground":               "\x1b[48;2;218;112;214m",
+        "palegoldenrodbackground":        "\x1b[48;2;238;232;170m",
+        "palegreenbackground":            "\x1b[48;2;152;251;152m",
+        "paleturquoisebackground":        "\x1b[48;2;175;238;238m",
+        "palevioletredbackground":        "\x1b[48;2;219;112;147m",
+        "papayawhipbackground":           "\x1b[48;2;255;239;213m",
+        "peachpuffbackground":            "\x1b[48;2;255;218;185m",
+        "perubackground":                 "\x1b[48;2;205;133;63m",
+        "pinkbackground":                 "\x1b[48;2;255;192;203m",
+        "plumbackground":                 "\x1b[48;2;221;160;221m",
+        "powderbluebackground":           "\x1b[48;2;176;224;230m",
+        "purplebackground":               "\x1b[48;2;128;0;128m",
+        "redbackground":                  "\x1b[48;2;255;0;0m",
+        "rosybrownbackground":            "\x1b[48;2;188;143;143m",
+        "royalbluebackground":            "\x1b[48;2;65;105;225m",
+        "saddlebrownbackground":          "\x1b[48;2;139;69;19m",
+        "salmonbackground":               "\x1b[48;2;250;128;114m",
+        "sandybrownbackground":           "\x1b[48;2;244;164;96m",
+        "seagreenbackground":             "\x1b[48;2;46;139;87m",
+        "seashellbackground":             "\x1b[48;2;255;245;238m",
+        "siennabackground":               "\x1b[48;2;160;82;45m",
+        "silverbackground":               "\x1b[48;2;192;192;192m",
+        "skybluebackground":              "\x1b[48;2;135;206;235m",
+        "slatebluebackground":            "\x1b[48;2;106;90;205m",
+        "slategraybackground":            "\x1b[48;2;112;128;144m",
+        "snowbackground":                 "\x1b[48;2;255;250;250m",
+        "springgreenbackground":          "\x1b[48;2;0;255;127m",
+        "steelbluebackground":            "\x1b[48;2;70;130;180m",
+        "tanbackground":                  "\x1b[48;2;210;180;140m",
+        "tealbackground":                 "\x1b[48;2;0;128;128m",
+        "thistlebackground":              "\x1b[48;2;216;191;216m",
+        "tomatobackground":               "\x1b[48;2;255;99;71m",
+        "turquoisebackground":            "\x1b[48;2;64;224;208m",
+        "violetbackground":               "\x1b[48;2;238;130;238m",
+        "wheatbackground":                "\x1b[48;2;245;222;179m",
+        "whitebackground":                "\x1b[48;2;255;255;255m",
+        "whitesmokebackground":           "\x1b[48;2;245;245;245m",
+        "yellowbackground":               "\x1b[48;2;255;255;0m",
+        "yellowgreenbackground":          "\x1b[48;2;139;205;50m",
+}
+
+/* Color Functions */
+
+// Random returns a random css color as an ANSI escape code
+func Random() string <span class="cov8" title="1">{
+        return pick(AnsiMap)
+}</span>
+
+// RandomBackground returns a random css color as an ANSI background escape code
+func RandomBackground() string <span class="cov8" title="1">{
+        return pick(AnsiBackgroundMap)
+}</span>
+
+// RandomHex returns a random css color as a hexadecimal value
+func RandomHex() int32 <span class="cov8" title="1">{
+        return pick(HexMap)
+}</span>
+
+// Multiple colorizes every rune in a string randomly from the AnsiColors
+func Multiple(s string) string <span class="cov8" title="1">{
+        var m string
+        for _, r := range s </span><span class="cov8" title="1">{
+                m += Random() + string(r)
+        }</span>
+        <span class="cov8" title="1">m += Reset
+        return m</span>
+}
+
+// MultipleBackground colorizes every rune's background in a string randomly from the AnsiColors
+func MultipleBackground(s string) string <span class="cov8" title="1">{
+        var m string
+        for _, r := range s </span><span class="cov8" title="1">{
+                m += RandomBackground() + string(r)
+        }</span>
+        <span class="cov8" title="1">m += Reset
+        return m</span>
+}
+
+// Helper function to choose a random element from a map
+func pick[K comparable, V any](m map[K]V) V <span class="cov8" title="1">{
+        k := rand.Intn(len(m))
+        i := 0
+
+        for _, x := range m </span><span class="cov8" title="1">{
+                if i == k </span><span class="cov8" title="1">{
+                        return x
+                }</span>
+                <span class="cov8" title="1">i++</span>
+        }
+
+        <span class="cov0" title="0">panic("unreachable")</span>
+}
+</pre>
+		
+		<pre class="file" id="file2" style="display: none">// Package sol provides all the Solarized colors.
+package sol
+
+import (
+        "math/rand"
+)
+
+/* Color Hex Value Constants */
+
+// All of the solarized bases and colors exported as ansi sequences
+const (
+        Base03 = "\x1b[1;30m"
+        B03    = "\x1b[1;30m"
+        Base02 = "\x1b[0;30m"
+        B02    = "\x1b[0;30m"
+        Base01 = "\x1b[1;32m"
+        B01    = "\x1b[1;32m"
+        Base00 = "\x1b[1;33m"
+        B00    = "\x1b[1;33m"
+        Base0  = "\x1b[1;34m"
+        B0     = "\x1b[1;34m"
+        Base1  = "\x1b[1;36m"
+        B1     = "\x1b[1;36m"
+        Base2  = "\x1b[0;37m"
+        B2     = "\x1b[0;37m"
+        Base3  = "\x1b[1;37m"
+        B3     = "\x1b[1;37m"
+
+        Base03Background = "\x1b[48;2;0;43;54m"
+        B03bg            = "\x1b[48;2;0;43;54m"
+        Base02Background = "\x1b[48;2;7;54;66m"
+        B02bg            = "\x1b[48;2;7;54;66m"
+        Base01Background = "\x1b[48;2;88;110;117m"
+        B01bg            = "\x1b[48;2;88;110;117m"
+        Base00Background = "\x1b[48;2;101;123;131m"
+        B00bg            = "\x1b[48;2;101;123;131m"
+        Base0Background  = "\x1b[48;2;131;148;150m"
+        B0bg             = "\x1b[48;2;131;148;150m"
+        Base1Background  = "\x1b[48;2;147;161;161m"
+        B1bg             = "\x1b[48;2;147;161;161m"
+        Base2Background  = "\x1b[48;2;238;232;213m"
+        B2bg             = "\x1b[48;2;238;232;213m"
+        Base3Background  = "\x1b[48;2;253;246;227m"
+        B3bg             = "\x1b[48;2;253;246;227m"
+
+        Yellow  = "\x1b[0;33m"
+        Y       = "\x1b[0;33m"
+        Orange  = "\x1b[1;31m"
+        O       = "\x1b[1;31m"
+        Red     = "\x1b[0;31m"
+        R       = "\x1b[0;31m"
+        Magenta = "\x1b[0;35m"
+        M       = "\x1b[0;35m"
+        Violet  = "\x1b[1;35m"
+        V       = "\x1b[1;35m"
+        Blue    = "\x1b[0;34m"
+        B       = "\x1b[0;34m"
+        Cyan    = "\x1b[0;36m"
+        C       = "\x1b[0;36m"
+        Green   = "\x1b[0;32m"
+        G       = "\x1b[0;32m"
+
+        YellowBackground  = "\x1b[48;2;181;137;0m"
+        Ybg               = "\x1b[48;2;181;137;0m"
+        OrangeBackground  = "\x1b[48;2;203;75;22m"
+        Obg               = "\x1b[48;2;203;75;22m"
+        RedBackground     = "\x1b[48;2;220;50;47m"
+        Rbg               = "\x1b[48;2;220;50;47m"
+        MagentaBackground = "\x1b[48;2;211;54;130m"
+        Mbg               = "\x1b[48;2;211;54;130m"
+        VioletBackground  = "\x1b[48;2;108;113;196m"
+        Vbg               = "\x1b[48;2;108;113;196m"
+        BlueBackground    = "\x1b[48;2;38;139;210m"
+        Bbg               = "\x1b[48;2;38;139;210m"
+        CyanBackground    = "\x1b[48;2;42;161;152m"
+        CBg               = "\x1b[48;2;42;161;152m"
+        GreenBackground   = "\x1b[48;2;133;153;0m"
+        GBg               = "\x1b[48;2;133;153;0m"
+
+        // Extra ansi escape codes
+        Reset = "\x1b[0m"
+        X     = "\x1b[0m"
+)
+
+// HexMap is a map of all solarized color names and their corresponding
+// decimal values
+var HexMap = map[string]int32{
+        "Yellow":  0xB58900,
+        "Y":       0xB58900,
+        "Orange":  0xCB4B16,
+        "O":       0xCB4B16,
+        "Red":     0xDC322F,
+        "R":       0xDC322F,
+        "Magenta": 0xD33682,
+        "M":       0xD33682,
+        "Violet":  0x6C71C4,
+        "V":       0x6C71C4,
+        "Blue":    0x268BD2,
+        "B":       0x268BD2,
+        "Cyan":    0x2AA198,
+        "C":       0x2AA198,
+        "Green":   0x859900,
+        "G":       0x859900,
+}
+
+// HexBaseMap is a map of all solarized base names and their corresponding
+// decimal values
+var HexBaseMap = map[string]int32{
+        "Base01": 0x002b36,
+        "B01":    0x002b36,
+        "Base02": 0x073642,
+        "B02":    0x073642,
+        "Base03": 0x586e75,
+        "B03":    0x586e75,
+        "Base00": 0x657b83,
+        "B00":    0x657b83,
+        "Base0":  0x839496,
+        "B0":     0x839496,
+        "Base1":  0x93a1a1,
+        "B1":     0x93a1a1,
+        "Base2":  0xeee8d5,
+        "B2":     0xeee8d5,
+        "Base3":  0xfdf6e3,
+        "B3":     0xfdf6e3,
+}
+
+// AnsiMap is a map of all solarized color names and their corresponding
+// ansi escape codes
+var AnsiMap = map[string]string{
+        "yellow":  "\x1b[0;33m",
+        "y":       "\x1b[0;33m",
+        "orange":  "\x1b[1;31m",
+        "o":       "\x1b[1;31m",
+        "red":     "\x1b[0;31m",
+        "r":       "\x1b[0;31m",
+        "magenta": "\x1b[0;35m",
+        "m":       "\x1b[0;35m",
+        "violet":  "\x1b[1;35m",
+        "v":       "\x1b[1;35m",
+        "blue":    "\x1b[0;34m",
+        "b":       "\x1b[0;34m",
+        "cyan":    "\x1b[0;36m",
+        "c":       "\x1b[0;36m",
+        "green":   "\x1b[0;32m",
+        "g":       "\x1b[0;32m",
+}
+
+// AnsiBackground is a map of all solarized color backgrounds and their corresponding ansi escape codes
+var AnsiBackgroundMap = map[string]string{
+        "yellow":  "\x1b[48;2;181;137;0m",
+        "y":       "\x1b[48;2;181;137;0m",
+        "orange":  "\x1b[48;2;203;75;22m",
+        "o":       "\x1b[48;2;203;75;22m",
+        "red":     "\x1b[48;2;220;50;47m",
+        "r":       "\x1b[48;2;220;50;47m",
+        "magenta": "\x1b[48;2;211;54;130m",
+        "m":       "\x1b[48;2;211;54;130m",
+        "violet":  "\x1b[48;2;108;113;196m",
+        "v":       "\x1b[48;2;108;113;196m",
+        "blue":    "\x1b[48;2;38;139;210m",
+        "b":       "\x1b[48;2;38;139;210m",
+        "cyan":    "\x1b[48;2;42;161;152m",
+        "c":       "\x1b[48;2;42;161;152m",
+        "green":   "\x1b[48;2;133;153;0m",
+        "g":       "\x1b[48;2;133;153;0m",
+}
+
+// AnsiBaseMap is a map of all solarized color names and their corresponding
+// ansi escape codes
+var AnsiBaseMap = map[string]string{
+        "base03": "\x1b[1;30m",
+        "b03":    "\x1b[1;30m",
+        "base02": "\x1b[0;30m",
+        "b02":    "\x1b[0;30m",
+        "base01": "\x1b[1;32m",
+        "b01":    "\x1b[1;32m",
+        "base00": "\x1b[1;33m",
+        "b00":    "\x1b[1;33m",
+        "base0":  "\x1b[1;34m",
+        "b0":     "\x1b[1;34m",
+        "base1":  "\x1b[1;36m",
+        "b1":     "\x1b[1;36m",
+        "base2":  "\x1b[0;37m",
+        "b2":     "\x1b[0;37m",
+        "base3":  "\x1b[1;37m",
+        "b3":     "\x1b[1;37m",
+}
+
+// AnsiBaseBackgroundMap is a map of all solarized base backgrounds and their corresponding ansi escape codes
+var AnsiBaseBackgroundMap = map[string]string{
+        "base03": "\x1b[48;2;0;43;54m",
+        "b03":    "\x1b[48;2;0;43;54m",
+        "base02": "\x1b[48;2;7;54;66m",
+        "b02":    "\x1b[48;2;7;54;66m",
+        "base01": "\x1b[48;2;88;110;117m",
+        "b01":    "\x1b[48;2;88;110;117m",
+        "base00": "\x1b[48;2;101;123;131m",
+        "b00":    "\x1b[48;2;101;123;131m",
+        "base0":  "\x1b[48;2;131;148;150m",
+        "b0":     "\x1b[48;2;131;148;150m",
+        "base1":  "\x1b[48;2;147;161;161m",
+        "b1":     "\x1b[48;2;147;161;161m",
+        "base2":  "\x1b[48;2;238;232;213m",
+        "b2":     "\x1b[48;2;238;232;213m",
+        "base3":  "\x1b[48;2;253;246;227m",
+        "b3":     "\x1b[48;2;253;246;227m",
+}
+
+/* Color Functions */
+
+// Random returns a random color as an ANSI escape code
+func Random() string <span class="cov8" title="1">{
+        return pick(AnsiMap)
+}</span>
+
+// RandomBackground returns a random background as an ANSI escape code
+func RandomBackground() string <span class="cov8" title="1">{
+        return pick(AnsiBackgroundMap)
+}</span>
+
+// RandomBase returns a random solarized based as an ANSI escape code
+func RandomBase() string <span class="cov8" title="1">{
+        return pick(AnsiBaseMap)
+}</span>
+
+// RandomBaseBackground returns a random solarized based background as an ANSI escape code
+func RandomBaseBackground() string <span class="cov8" title="1">{
+        return pick(AnsiBaseBackgroundMap)
+}</span>
+
+// RandomHex returns a random color as a hexadecimal value
+func RandomHex() int32 <span class="cov8" title="1">{
+        return pick(HexMap)
+}</span>
+
+// RandomHexBase returns a random base as a hexadecimal value
+func RandomHexBase() int32 <span class="cov8" title="1">{
+        return pick(HexBaseMap)
+}</span>
+
+// Multiple solarizes every rune color in a string randomly from solarized colors
+func Multiple(s string) string <span class="cov8" title="1">{
+        var m string
+        for _, r := range s </span><span class="cov8" title="1">{
+                m += Random() + string(r)
+        }</span>
+        <span class="cov8" title="1">m += Reset
+        return m</span>
+}
+
+// MultipleBase solarizes every rune color in a string randomly from solarized bases
+func MultipleBase(s string) string <span class="cov8" title="1">{
+        var m string
+        for _, r := range s </span><span class="cov8" title="1">{
+                m += RandomBase() + string(r)
+        }</span>
+        <span class="cov8" title="1">m += Reset
+        return m</span>
+}
+
+// MultipleBackground solarizes every rune color in a string randomly from solarized background colors
+func MultipleBackground(s string) string <span class="cov8" title="1">{
+        var m string
+        for _, r := range s </span><span class="cov8" title="1">{
+                m += RandomBackground() + string(r)
+        }</span>
+        <span class="cov8" title="1">m += Reset
+        return m</span>
+}
+
+// MultipleBaseBackground solarizes every rune color in a string randomly from solarized background base
+func MultipleBaseBackground(s string) string <span class="cov8" title="1">{
+        var m string
+        for _, r := range s </span><span class="cov8" title="1">{
+                m += RandomBaseBackground() + string(r)
+        }</span>
+        <span class="cov8" title="1">m += Reset
+        return m</span>
+}
+
+// Helper function to choose a random element from a map
+func pick[K comparable, V any](m map[K]V) V <span class="cov8" title="1">{
+        k := rand.Intn(len(m))
+        i := 0
+
+        for _, x := range m </span><span class="cov8" title="1">{
+                if i == k </span><span class="cov8" title="1">{
+                        return x
+                }</span>
+                <span class="cov8" title="1">i++</span>
+        }
+
+        <span class="cov0" title="0">panic("unreachable")</span>
+}
+</pre>
+		
+		<pre class="file" id="file3" style="display: none">package color
+
+/*
+ */
+
+import (
+        "math"
+        "strconv"
+)
+
+// Custom types to hold return values
+
+// The RGB type holds three values: one for red (R), green, (G) and
+// blue (B). Each of these colors are on the domain of [0, 255].
+type RGB struct {
+        R int `json:"R"`
+        G int `json:"G"`
+        B int `json:"B"`
+}
+
+// HSV type holds three values: one for the hue (H), one for the
+// saturation (S), and one for the value (V). The value for hue is on the
+// domain of [0, 360] and the saturation and value values are on the
+// domain of [0, 100].
+type HSV struct {
+        H int `json:"H"`
+        S int `json:"S"`
+        V int `json:"V"`
+}
+
+// HSL type holds three values: one for the hue (H), one for the
+// saturation (S), and one for the length (L). The value for hue is on the
+// domain of [0, 360] and the saturatino and length values are on the
+// domain of [0, 100].
+type HSL struct {
+        H int `json:"H"`
+        S int `json:"S"`
+        L int `json:"L"`
+}
+
+// CMYK type holds three values: one for the cyan percentage (C),
+// magenta percentage (M), one for the yellow percentage (Y), and one for
+// the black percentage (K). All values are on the domain [0, 100].
+type CMYK struct {
+        C int `json:"C"`
+        M int `json:"M"`
+        Y int `json:"Y"`
+        K int `json:"K"`
+}
+
+// Hex type holds a hexadecimal value as a string. This can be any
+// hexadecimal value from 000000 to FFFFFF. The '#' is left off for
+// simplicity's sake, as it can be added later easily by the user.
+type Hex string
+
+// Decimal type holds a converted hexadecimal value to a computer-readable
+// decimal value (EX: 0xFFFFFF). The converted decimal value is on the
+// domain [0, 16777215].
+type Decimal int
+
+// Ansi type holds an ansi escape code. It uses the escape code format
+// \x1b[38;2;R;G;Bm, where R, G, and B are the RGB values, respectively.
+// Each value is on the domain [0, 255], but will always work as long as
+// the input value is in the correct domain.
+type Ansi string
+
+// Color type holds all of the different color types. This is useful if
+// a program is returning a certian color in all of its different types
+type Color struct {
+        RGB     `json:"RGB"`
+        HSV     `json:"HSV"`
+        HSL     `json:"HSL"`
+        CMYK    `json:"CMYK"`
+        Hex     `json:"Hex"`
+        Decimal `json:"Decimal"`
+        Ansi    `json:"Ansi"`
+}
+
+// TYPEtoRGB conversion functions
+
+// HSVtoRGB converts HSV values to RGB values
+func HSVtoRGB(hsv HSV) RGB <span class="cov8" title="1">{
+        s := float64(hsv.S) / float64(100)
+        v := float64(hsv.V) / float64(100)
+        c := s * v
+        x := c * float64(1-math.Abs(float64(math.Mod(float64(hsv.H)/float64(60), 2)-1)))
+        m := v - c
+        var r, g, b float64
+        switch </span>{
+        case hsv.H &lt; 60:<span class="cov8" title="1">
+                r = c
+                g = x
+                b = 0</span>
+        case hsv.H &lt; 120 &amp;&amp; hsv.H &gt;= 60:<span class="cov8" title="1">
+                r = x
+                g = c
+                b = 0</span>
+        case hsv.H &lt; 180 &amp;&amp; hsv.H &gt;= 120:<span class="cov8" title="1">
+                r = 0
+                g = c
+                b = x</span>
+        case hsv.H &lt; 240 &amp;&amp; hsv.H &gt;= 180:<span class="cov8" title="1">
+                r = 0
+                g = x
+                b = c</span>
+        case hsv.H &lt; 300 &amp;&amp; hsv.H &gt;= 240:<span class="cov8" title="1">
+                r = x
+                g = 0
+                b = c</span>
+        case hsv.H &lt; 360 &amp;&amp; hsv.H &gt;= 300:<span class="cov8" title="1">
+                r = c
+                g = 0
+                b = x</span>
+        }
+        <span class="cov8" title="1">R := int(math.Round((r + m) * 255))
+        G := int(math.Round((g + m) * 255))
+        B := int(math.Round((b + m) * 255))
+        return RGB{R, G, B}</span>
+}
+
+// HSLtoRGB converts HSL values to RGB values
+func HSLtoRGB(hsl HSL) RGB <span class="cov8" title="1">{
+        s := float64(hsl.S) / float64(100)
+        l := float64(hsl.L) / float64(100)
+        c := (1 - math.Abs(2*l-float64(1))) * s
+        x := c * (float64(1) - math.Abs(math.Mod(float64(hsl.H)/60, 2)-float64(1)))
+        m := l - c/2
+        var r, g, b float64
+        switch </span>{
+        case hsl.H &lt; 60:<span class="cov8" title="1">
+                r = c
+                g = x
+                b = 0</span>
+        case hsl.H &lt; 120 &amp;&amp; hsl.H &gt;= 60:<span class="cov8" title="1">
+                r = x
+                g = c
+                b = 0</span>
+        case hsl.H &lt; 180 &amp;&amp; hsl.H &gt;= 120:<span class="cov8" title="1">
+                r = 0
+                g = c
+                b = x</span>
+        case hsl.H &lt; 240 &amp;&amp; hsl.H &gt;= 180:<span class="cov8" title="1">
+                r = 0
+                g = x
+                b = c</span>
+        case hsl.H &lt; 300 &amp;&amp; hsl.H &gt;= 240:<span class="cov8" title="1">
+                r = x
+                g = 0
+                b = c</span>
+        case hsl.H &lt; 360 &amp;&amp; hsl.H &gt;= 300:<span class="cov8" title="1">
+                r = c
+                g = 0
+                b = x</span>
+        }
+        <span class="cov8" title="1">R := int(math.Round((r + m) * 255))
+        G := int(math.Round((g + m) * 255))
+        B := int(math.Round((b + m) * 255))
+        return RGB{R, G, B}</span>
+}
+
+// HextoRGB converts a hexadecimal string to RGB values
+func HextoRGB(hex Hex) RGB <span class="cov8" title="1">{
+        if hex[0:1] == "#" </span><span class="cov8" title="1">{
+                hex = hex[1:]
+        }</span>
+        <span class="cov8" title="1">r := string(hex)[0:2]
+        g := string(hex)[2:4]
+        b := string(hex)[4:6]
+        R, _ := strconv.ParseInt(r, 16, 0)
+        G, _ := strconv.ParseInt(g, 16, 0)
+        B, _ := strconv.ParseInt(b, 16, 0)
+
+        return RGB{int(R), int(G), int(B)}</span>
+}
+
+// DecimaltoRGB converts a decimal value to RGB values
+func DecimaltoRGB(decimal Decimal) RGB <span class="cov8" title="1">{
+        hex := Ansi(strconv.FormatInt(int64(decimal), 16))
+        for len(hex) &lt; 6 </span><span class="cov8" title="1">{
+                hex = "0" + hex
+        }</span>
+        <span class="cov8" title="1">rgb := HextoRGB(Hex(hex))
+
+        return RGB{int(rgb.R), int(rgb.G), int(rgb.B)}</span>
+}
+
+// CMYKtoRGB converts CMYK values to RGB Values
+func CMYKtoRGB(cmyk CMYK) RGB <span class="cov8" title="1">{
+        c := float64(cmyk.C) / 100
+        m := float64(cmyk.M) / 100
+        y := float64(cmyk.Y) / 100
+        k := float64(cmyk.K) / 100
+        R := int(math.Round(255 * (1 - c) * (1 - k)))
+        G := int(math.Round(255 * (1 - m) * (1 - k)))
+        B := int(math.Round(255 * (1 - y) * (1 - k)))
+        return RGB{R, G, B}
+}</span>
+
+//RGBtoTYPE conversion functions
+
+// RGBtoHSV converts RGB values to HSV values
+func RGBtoHSV(rgb RGB) HSV <span class="cov8" title="1">{
+        r := float64(rgb.R) / 255
+        g := float64(rgb.G) / 255
+        b := float64(rgb.B) / 255
+
+        var cmax float64
+        switch </span>{
+        case r &gt;= g &amp;&amp; r &gt;= b:<span class="cov8" title="1">
+                cmax = r</span>
+        case g &gt;= r &amp;&amp; g &gt;= b:<span class="cov8" title="1">
+                cmax = g</span>
+        case b &gt;= r &amp;&amp; b &gt;= g:<span class="cov8" title="1">
+                cmax = b</span>
+        }
+
+        <span class="cov8" title="1">var cmin float64
+        switch </span>{
+        case r &lt;= g &amp;&amp; r &lt;= b:<span class="cov8" title="1">
+                cmin = r</span>
+        case g &lt;= r &amp;&amp; g &lt;= b:<span class="cov8" title="1">
+                cmin = g</span>
+        case b &lt;= r &amp;&amp; b &lt;= g:<span class="cov8" title="1">
+                cmin = b</span>
+        }
+
+        <span class="cov8" title="1">d := cmax - cmin
+
+        var H float64
+        switch </span>{
+        case cmax == 0 || d == 0:<span class="cov8" title="1">
+                H = 0</span>
+        case r == cmax:<span class="cov8" title="1">
+                H = math.Round(60 * math.Mod((g-b)/d, 6))</span>
+        case g == cmax:<span class="cov8" title="1">
+                H = math.Round(60 * ((b-r)/d + 2))</span>
+        case b == cmax:<span class="cov8" title="1">
+                H = math.Round(60 * ((r-g)/d + 4))</span>
+        }
+        <span class="cov8" title="1">if H &lt; 0 </span><span class="cov8" title="1">{
+                H += 360
+        }</span>
+
+        <span class="cov8" title="1">var S float64
+        if cmax == 0 </span><span class="cov8" title="1">{
+                S = 0
+        }</span> else<span class="cov8" title="1"> {
+                S = math.Round(d / cmax * 100)
+        }</span>
+
+        <span class="cov8" title="1">V := math.Round(cmax * 100)
+
+        return HSV{int(H), int(S), int(V)}</span>
+}
+
+// RGBtoHSL converts RGB values to HSL values
+func RGBtoHSL(rgb RGB) HSL <span class="cov8" title="1">{
+        return HSVtoHSL(RGBtoHSV(rgb))
+}</span>
+
+// RGBtoHex converts RGB values to a hexadecimal value in a string
+func RGBtoHex(rgb RGB) Hex <span class="cov8" title="1">{
+        hex := strconv.FormatInt(int64(rgb.R*65536+rgb.G*256+rgb.B), 16)
+        for len(hex) &lt; 6 </span><span class="cov8" title="1">{
+                hex = "0" + hex
+        }</span>
+
+        <span class="cov8" title="1">return Hex(hex)</span>
+}
+
+// RGBtoDecimal converts RGB values to a decimal value
+func RGBtoDecimal(rgb RGB) Decimal <span class="cov8" title="1">{
+        decimal := rgb.R*65536 + rgb.G*256 + rgb.B
+
+        return Decimal(decimal)
+}</span>
+
+// RGBtoCMYK converts RGB values to CMYK values
+func RGBtoCMYK(rgb RGB) CMYK <span class="cov8" title="1">{
+        r := float64(rgb.R) / 255
+        g := float64(rgb.G) / 255
+        b := float64(rgb.B) / 255
+
+        var k float64
+        switch </span>{
+        case r &gt;= g &amp;&amp; r &gt;= b:<span class="cov8" title="1">
+                k = 1 - r</span>
+        case g &gt;= r &amp;&amp; g &gt;= b:<span class="cov8" title="1">
+                k = 1 - g</span>
+        case b &gt;= r &amp;&amp; b &gt;= g:<span class="cov8" title="1">
+                k = 1 - b</span>
+        }
+
+        <span class="cov8" title="1">var c, m, y float64
+        if k != 1 </span><span class="cov8" title="1">{
+                c = (1 - r - k) / (1 - k)
+                m = (1 - g - k) / (1 - k)
+                y = (1 - b - k) / (1 - k)
+        }</span> else<span class="cov8" title="1"> {
+                c = 0
+                m = 0
+                y = 0
+        }</span>
+        <span class="cov8" title="1">return CMYK{int(math.Round(c * 100)), int(math.Round(m * 100)), int(math.Round(y * 100)), int(math.Round(k * 100))}</span>
+}
+
+// Other type conversions using RGB as a standard (except HSVtoHSL for
+// simplicity and convience)
+
+// HSVtoHSL converts HSV values to HSL values
+func HSVtoHSL(hsv HSV) HSL <span class="cov8" title="1">{
+        s := float64(hsv.S) / float64(100)
+        v := float64(hsv.V) / float64(100)
+        l := float64(2-s) * float64(v/2)
+
+        if l != 0 </span><span class="cov8" title="1">{
+                switch </span>{
+                case l == 1:<span class="cov8" title="1">
+                        s = 0</span>
+                case l &lt; 0.5:<span class="cov8" title="1">
+                        s = s * v / (l * 2)</span>
+                default:<span class="cov8" title="1">
+                        s = s * v / (2 - l*2)</span>
+                }
+        }
+
+        <span class="cov8" title="1">return HSL{hsv.H, int(math.Round(s * 100)), int(math.Round(l * 100))}</span>
+}
+
+// HSVtoCMYK converts HSV values to CMYK values
+func HSVtoCMYK(hsv HSV) CMYK <span class="cov8" title="1">{
+        return RGBtoCMYK(HSVtoRGB(hsv))
+}</span>
+
+// HSVtoHex converts HSV values to a hexadecimal string
+func HSVtoHex(hsv HSV) Hex <span class="cov8" title="1">{
+        return RGBtoHex(HSVtoRGB(hsv))
+}</span>
+
+// HSVtoDecimal converts HSV values to a decimal value
+func HSVtoDecimal(hsv HSV) Decimal <span class="cov8" title="1">{
+        return RGBtoDecimal(HSVtoRGB(hsv))
+}</span>
+
+// HSLtoHSV converts HSL values to HSV values
+func HSLtoHSV(hsl HSL) HSV <span class="cov8" title="1">{
+        return RGBtoHSV(HSLtoRGB(hsl))
+}</span>
+
+// HSLtoCMYK converts HSL values to CMYK values
+func HSLtoCMYK(hsl HSL) CMYK <span class="cov8" title="1">{
+        return RGBtoCMYK(HSLtoRGB(hsl))
+}</span>
+
+// HSLtoHex converts HSL values to a hexadecimal string
+func HSLtoHex(hsl HSL) Hex <span class="cov8" title="1">{
+        return RGBtoHex(HSLtoRGB(hsl))
+}</span>
+
+// HSLtoDecimal converts HSL values to a decimal value
+func HSLtoDecimal(hsl HSL) Decimal <span class="cov8" title="1">{
+        return RGBtoDecimal(HSLtoRGB(hsl))
+}</span>
+
+// HextoHSV converts hexadecimal string to HSV values
+func HextoHSV(hex Hex) HSV <span class="cov8" title="1">{
+        return RGBtoHSV(HextoRGB(hex))
+}</span>
+
+// HextoHSL converts hexadecimal string to HSL values
+func HextoHSL(hex Hex) HSL <span class="cov8" title="1">{
+        return RGBtoHSL(HextoRGB(hex))
+}</span>
+
+// HextoCMYK converts hexadecimal string to CMYK values
+func HextoCMYK(hex Hex) CMYK <span class="cov8" title="1">{
+        return RGBtoCMYK(HextoRGB(hex))
+}</span>
+
+// HextoDecimal converts hexadecimal string to decimal value
+func HextoDecimal(hex Hex) Decimal <span class="cov8" title="1">{
+        return RGBtoDecimal(HextoRGB(hex))
+}</span>
+
+// DecimaltoHSV converts decimal value to HSV values
+func DecimaltoHSV(decimal Decimal) HSV <span class="cov8" title="1">{
+        return RGBtoHSV(DecimaltoRGB(decimal))
+}</span>
+
+// DecimaltoHSL converts decimal value to HSL values
+func DecimaltoHSL(decimal Decimal) HSL <span class="cov8" title="1">{
+        return RGBtoHSL(DecimaltoRGB(decimal))
+}</span>
+
+// DecimaltoCMYK converts decimal value to CMYK values
+func DecimaltoCMYK(decimal Decimal) CMYK <span class="cov8" title="1">{
+        return RGBtoCMYK(DecimaltoRGB(decimal))
+}</span>
+
+// DecimaltoHex converts decimal value to hexadecimal string
+func DecimaltoHex(decimal Decimal) Hex <span class="cov8" title="1">{
+        return RGBtoHex(DecimaltoRGB(decimal))
+}</span>
+
+// CMYKtoHSV converts CMYK values to HSV values
+func CMYKtoHSV(cmyk CMYK) HSV <span class="cov8" title="1">{
+        return RGBtoHSV(CMYKtoRGB(cmyk))
+}</span>
+
+// CMYKtoHSL converts CMYK values to HSL values
+func CMYKtoHSL(cmyk CMYK) HSL <span class="cov8" title="1">{
+        return RGBtoHSL(CMYKtoRGB(cmyk))
+}</span>
+
+// CMYKtoHex converts CMYK values to a hexadecimal string
+func CMYKtoHex(cmyk CMYK) Hex <span class="cov8" title="1">{
+        return RGBtoHex(CMYKtoRGB(cmyk))
+}</span>
+
+// CMYKtoDecimal converts CMYK values to a decimal value
+func CMYKtoDecimal(cmyk CMYK) Decimal <span class="cov8" title="1">{
+        return RGBtoDecimal(CMYKtoRGB(cmyk))
+}</span>
+
+// Ansi Conversions
+
+// RGBtoAnsi converts RGB values to an Ansi escape code
+func RGBtoAnsi(rgb RGB) Ansi <span class="cov8" title="1">{
+        str := "\x1b[38;2;" + strconv.FormatInt(int64(rgb.R), 10) + ";" + strconv.FormatInt(int64(rgb.G), 10) + ";" + strconv.FormatInt(int64(rgb.B), 10) + "m"
+        return Ansi(str)
+}</span>
+
+// HSVtoAnsi converts HSV values to an Ansi escape code
+func HSVtoAnsi(hsv HSV) Ansi <span class="cov8" title="1">{
+        rgb := HSVtoRGB(hsv)
+        str := "\x1b[38;2;" + strconv.FormatInt(int64(rgb.R), 10) + ";" + strconv.FormatInt(int64(rgb.G), 10) + ";" + strconv.FormatInt(int64(rgb.B), 10) + "m"
+        return Ansi(str)
+}</span>
+
+// HSLtoAnsi converts HSL values to an Ansi escape code
+func HSLtoAnsi(hsl HSL) Ansi <span class="cov8" title="1">{
+        rgb := HSLtoRGB(hsl)
+        str := "\x1b[38;2;" + strconv.FormatInt(int64(rgb.R), 10) + ";" + strconv.FormatInt(int64(rgb.G), 10) + ";" + strconv.FormatInt(int64(rgb.B), 10) + "m"
+        return Ansi(str)
+}</span>
+
+// DecimaltoAnsi converts a decimal value to an Ansi escape code
+func DecimaltoAnsi(decimal Decimal) Ansi <span class="cov8" title="1">{
+        rgb := DecimaltoRGB(decimal)
+        str := "\x1b[38;2;" + strconv.FormatInt(int64(rgb.R), 10) + ";" + strconv.FormatInt(int64(rgb.G), 10) + ";" + strconv.FormatInt(int64(rgb.B), 10) + "m"
+        return Ansi(str)
+}</span>
+
+// HextoAnsi converts a hexadecimal string to an Ansi escape code
+func HextoAnsi(hex Hex) Ansi <span class="cov8" title="1">{
+        rgb := HextoRGB(hex)
+        str := "\x1b[38;2;" + strconv.FormatInt(int64(rgb.R), 10) + ";" + strconv.FormatInt(int64(rgb.G), 10) + ";" + strconv.FormatInt(int64(rgb.B), 10) + "m"
+        return Ansi(str)
+}</span>
+
+// CMYKtoAnsi converts CMYK values to an Ansi escape code
+func CMYKtoAnsi(cmyk CMYK) Ansi <span class="cov8" title="1">{
+        rgb := CMYKtoRGB(cmyk)
+        str := "\x1b[38;2;" + strconv.FormatInt(int64(rgb.R), 10) + ";" + strconv.FormatInt(int64(rgb.G), 10) + ";" + strconv.FormatInt(int64(rgb.B), 10) + "m"
+        return Ansi(str)
+}</span>
+</pre>
+		
+		</div>
+	</body>
+	<script>
+	(function() {
+		var files = document.getElementById('files');
+		var visible;
+		files.addEventListener('change', onChange, false);
+		function select(part) {
+			if (visible)
+				visible.style.display = 'none';
+			visible = document.getElementById(part);
+			if (!visible)
+				return;
+			files.value = part;
+			visible.style.display = 'block';
+			location.hash = part;
+		}
+		function onChange() {
+			select(files.value);
+			window.scrollTo(0, 0);
+		}
+		if (location.hash != "") {
+			select(location.hash.substr(1));
+		}
+		if (!visible) {
+			select("file0");
+		}
+	})();
+	</script>
+</html>
